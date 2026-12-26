@@ -35,7 +35,7 @@ router.get('/my', protect, async (req, res) => {
 });
 
 // Update booking status - landlord / admin
-router.put('/:id', protect, authorize('landlord', 'admin'), async (req, res) => {
+router.put('/:id/status', protect, authorize('landlord', 'admin'), async (req, res) => {
   try {
     const booking = await Booking.findByIdAndUpdate(
       req.params.id, { status: req.body.status }, { new: true }

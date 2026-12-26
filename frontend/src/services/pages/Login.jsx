@@ -14,8 +14,8 @@ export default function Login() {
     try {
       const data = await loginUser(email, password);
       localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      navigate("/");
+      localStorage.setItem("user", JSON.stringify(data));
+window.location.href = "/";
     } catch (err) {
       setError(err.message);
     }

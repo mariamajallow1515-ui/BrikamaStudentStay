@@ -15,7 +15,7 @@ export default function Register() {
     try {
       const data = await registerUser(name, email, password, role);
       localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+      localStorage.setItem("user", JSON.stringify(data));
       navigate("/login");
     } catch (err) {
       setError(err.message);

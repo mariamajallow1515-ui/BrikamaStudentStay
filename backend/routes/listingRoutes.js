@@ -34,7 +34,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-router.post('/', async (req, res) => {
+router.post('/', protect, authorize('landlord', 'admin'), async (req, res) => {
 
   try {
 const listing = await Listing.create({ ...req.body, landlord: req.user?._id });

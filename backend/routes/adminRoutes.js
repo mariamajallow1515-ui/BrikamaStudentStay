@@ -38,4 +38,10 @@ router.delete('/users/:id', protect, authorize('admin'), async (req, res) => {
   }
 });
 
+router.get('/bookings', protect, authorize('admin'), async (req, res) => {
+  try {
+    const bookings = await Booking.find().populate('listing', 'title').populate('student', 'name email').sort({ createdAt: -1 });
+    res.json(bookings);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+});
 module.exports = router;
