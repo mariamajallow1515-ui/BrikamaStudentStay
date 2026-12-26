@@ -1,5 +1,4 @@
-const BASE = "http://127.0.0.1:5001/api";
-
+const BASE = "https://brikamastudentstay.onrender.com/api";
 function headers(auth = false) {
   const h = { "Content-Type": "application/json" };
   const token = localStorage.getItem("token");
