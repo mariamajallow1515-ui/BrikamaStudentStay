@@ -25,7 +25,7 @@ const [form, setForm] = useState({
 const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    fetch("https://brikamastudentstay.onrender.com/api/listings")
+    fetch("https://brikamastudentstay-api.onrender.com/api/listings")
       .then((res) => res.json())
       .then((data) => setListings(data))
       .catch((err) => console.error(err));
@@ -47,21 +47,21 @@ const [users, setUsers] = useState([]);
 
   const loadBookings = () => {
     if (!localStorage.getItem("token")) return;
-    fetch("https://brikamastudentstay.onrender.com/api/bookings/my", { headers: authHeaders() })
+    fetch("https://brikamastudentstay-api.onrender.com/api/bookings/my", { headers: authHeaders() })
       .then((r) => r.json()).then((d) => Array.isArray(d) && setBookings(d));
   };
   const loadAdmin = () => {
   if (currentUser.role !== "admin") return;
-  fetch("https://brikamastudentstay.onrender.com/api/admin/stats", { headers: authHeaders() })
+  fetch("https://brikamastudentstay-api.onrender.com/api/admin/stats", { headers: authHeaders() })
     .then((r) => r.json()).then(setStats);
-  fetch("https://brikamastudentstay.onrender.com/api/admin/users", { headers: authHeaders() })
+  fetch("https://brikamastudentstay-api.onrender.com/api/admin/users", { headers: authHeaders() })
     .then((r) => r.json()).then((d) => Array.isArray(d) && setUsers(d));
-    fetch("https://brikamastudentstay.onrender.com/api/admin/bookings", { headers: authHeaders() })
+    fetch("https://brikamastudentstay-api.onrender.com/api/admin/bookings", { headers: authHeaders() })
   .then((r) => r.json()).then((d) => Array.isArray(d) && setAllBookings(d));
 };
     const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
   const updateBooking = async (id, status) => {
-    const res = await fetch(`https://brikamastudentstay.onrender.com/api/bookings/${id}/status`, {
+    const res = await fetch(`https://brikamastudentstay-api.onrender.com/api/bookings/${id}/status`, {
       method: "PUT", headers: authHeaders(),
       body: JSON.stringify({ status }),
     });
@@ -75,7 +75,7 @@ const [users, setUsers] = useState([]);
     const message = prompt("Message to landlord:");
     if (message === null) return;
     const visitDate = prompt("Visit date (YYYY-MM-DD):");
-    const res = await fetch("https://brikamastudentstay.onrender.com/api/bookings", {
+    const res = await fetch("https://brikamastudentstay-api.onrender.com/api/bookings", {
       method: "POST", headers: authHeaders(),
       body: JSON.stringify({ listing: id, message, visitDate: visitDate || undefined }),
     });
@@ -85,14 +85,14 @@ const [users, setUsers] = useState([]);
   };
 
   const loadReviews = (id) => {
-    fetch(`https://brikamastudentstay.onrender.com/api/reviews/${id}`)
+    fetch(`https://brikamastudentstay-api.onrender.com/api/reviews/${id}`)
       .then((r) => r.json())
       .then((d) => setReviews((p) => ({ ...p, [id]: Array.isArray(d) ? d : [] })));
   };
 
   const submitReview = async (id) => {
     if (!localStorage.getItem("token")) return alert("Login first");
-    const res = await fetch("https://brikamastudentstay.onrender.com/api/reviews", {
+    const res = await fetch("https://brikamastudentstay-api.onrender.com/api/reviews", {
       method: "POST", headers: authHeaders(),
       body: JSON.stringify({ listing: id, rating: Number(rating[id] || 5), comment: reviewText[id] || "" }),
     });
@@ -105,7 +105,7 @@ const [users, setUsers] = useState([]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-      const res = await fetch("https://brikamastudentstay.onrender.com/api/listings", {
+      const res = await fetch("https://brikamastudentstay-api.onrender.com/api/listings", {
     method: "POST",
     headers: { "Content-Type": "application/json" , Authorization: "Bearer " + localStorage.getItem("token")},
     body: JSON.stringify({ ...form, price: Number(form.price) }),
@@ -194,7 +194,7 @@ const [users, setUsers] = useState([]);
              {(currentUser?.role==="landlord" || currentUser?.role==="admin") && (<> <button onClick={async () => {
   if (!confirm('Delete this room?')) return;
   const token = localStorage.getItem('token');
-  await fetch(`https://brikamastudentstay.onrender.com/api/listings/${l._id}`, {
+  await fetch(`https://brikamastudentstay-api.onrender.com/api/listings/${l._id}`, {
     method: 'DELETE',
     headers: { Authorization: `Bearer ${token}` }
   });
@@ -205,7 +205,7 @@ const [users, setUsers] = useState([]);
 <button onClick={async () => {
   const newPrice = prompt('New price',l.price); if(!newPrice) return
 const token = localStorage.getItem('token');
-  await fetch(`https://brikamastudentstay.onrender.com/api/listings/${l._id}`, {
+  await fetch(`https://brikamastudentstay-api.onrender.com/api/listings/${l._id}`, {
 method: 'PUT',
  headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + token },body: JSON.stringify({ price: newPrice}),
  body: JSON.stringify({ price: newPrice})
@@ -262,14 +262,14 @@ method: 'PUT',
 {listings.map((l) => (
   <div key={l._id} style={{ background: "white", padding: "10px", margin: "5px" }}>
     <b>{l.title}</b> - D{l.price}
-    <button onClick={() => fetch(`https://brikamastudentstay.onrender.com/api/listings/${l._id}`, { method: "DELETE", headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }).then(() => setListings(listings.filter((x) => x._id !== l._id)))}>Delete</button>
+    <button onClick={() => fetch(`https://brikamastudentstay-api.onrender.com/api/listings/${l._id}`, { method: "DELETE", headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }).then(() => setListings(listings.filter((x) => x._id !== l._id)))}>Delete</button>
   </div>
 ))}
     <h3>Users ({users.length})</h3>
     {users.map((u) => (
       <div key={u._id} style={{ background: "white", padding: "10px", margin: "8px 0" }}>
         <b>{u.name}</b> - {u.email} - {u.role}
-        <button onClick={() => fetch(`https://brikamastudentstay.onrender.com/api/admin/users/${u._id}`, { method: "DELETE", headers: authHeaders() }).then(loadAdmin)} style={{ marginLeft: "10px" }}>Delete</button>
+        <button onClick={() => fetch(`https://brikamastudentstay-api.onrender.com/api/admin/users/${u._id}`, { method: "DELETE", headers: authHeaders() }).then(loadAdmin)} style={{ marginLeft: "10px" }}>Delete</button>
       </div>
     ))}
   </div>
