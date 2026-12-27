@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { HashRouter, Routes, Route, Link } from "react-router-dom";
 import Login from "./services/pages/Login";
 import Register from "./services/pages/Register";
 
@@ -299,7 +299,7 @@ method: 'PUT',
 }
 function App() {const currentUser = JSON.parse(localStorage.getItem("user") || "null");
   return (
-    <BrowserRouter>
+    <HashRouter>
       <nav style={{ display: "flex", gap: "15px", padding: "15px", background: "#16a34a" }}>
         <Link to="/" style={{ color: "white", fontWeight: "bold", textDecoration: "none" }}>Home</Link>
       {!currentUser && ( <Link to="/login" style={{ color: "white", fontWeight: "bold", textDecoration: "none" }}>Login</Link> )}
@@ -311,7 +311,7 @@ function App() {const currentUser = JSON.parse(localStorage.getItem("user") || "
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
