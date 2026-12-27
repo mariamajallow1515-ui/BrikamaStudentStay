@@ -1,4 +1,4 @@
-const BASE = "https://brikamastudentstay.onrender.com/api";
+const BASE = "https://brikamastudentstay-api.onrender.com/api";
 function headers(auth = false) {
   const h = { "Content-Type": "application/json" };
   const token = localStorage.getItem("token");
